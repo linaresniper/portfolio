@@ -38,8 +38,14 @@ export const ui = {
     },
     hero: {
       eyebrow: 'Estudiante · Desarrollador web · El Salvador',
-      title: 'Hago páginas y apps para',
-      titleEm: 'problemas que conozco.',
+      titles: [
+        { title: 'Si no compila,', titleEm: 'es que no terminé.' },
+        { title: 'Mi stack es', titleEm: 'café, consola y Ctrl+Z.' },
+        { title: 'Le meto código', titleEm: 'hasta que sale.' },
+        { title: 'Aprendo a fuerza', titleEm: 'y con la consola abierta.' },
+        { title: 'Estudio dos jornadas', titleEm: 'y debuggeo la tercera.' },
+        { title: 'Mi oficina es', titleEm: 'una laptop del gobierno.' },
+      ],
       lead: 'Estudio bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes y además voy a ¡Supérate! Hilasal, así que ando en jornada doble. Hago páginas y apps enteras: lo que se ve, lo que pasa atrás y la IA cuando hace falta. Las pruebo en un celular barato, porque es lo que usan mis compañeros.',
       ctaWork: 'Ver proyectos',
       ctaAbout: 'Sobre mí',
@@ -242,8 +248,14 @@ export const ui = {
     },
     hero: {
       eyebrow: 'Student · Web developer · El Salvador',
-      title: 'I build apps for',
-      titleEm: 'problems I know.',
+      titles: [
+        { title: 'If it doesn’t compile,', titleEm: 'I’m not done.' },
+        { title: 'My stack is', titleEm: 'coffee, console and Ctrl+Z.' },
+        { title: 'I throw code at it', titleEm: 'until it works.' },
+        { title: 'I learn the hard way', titleEm: 'with the console open.' },
+        { title: 'Two school shifts,', titleEm: 'and I debug the third.' },
+        { title: 'My office is', titleEm: 'a government laptop.' },
+      ],
       lead: 'I’m in high school at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes, and I also study at ¡Supérate! Hilasal, so it’s a double schedule. I make whole pages and apps: what you see, what happens behind it, and AI when it’s needed. I test them on a cheap phone, since that’s what my classmates use.',
       ctaWork: 'See projects',
       ctaAbout: 'About me',

@@ -46,7 +46,35 @@ const jsonLd = {
 <section class="wrap hero">
   <div class="hero-copy">
     <p class="eyebrow"><span class="dot"></span>{t.hero.eyebrow}</p>
-    <h1 class="hero-title">{t.hero.title} <em>{t.hero.titleEm}</em></h1>
+    <h1 class="hero-title" data-phrases={JSON.stringify(t.hero.titles)}>
+      <span data-phrase-main>{t.hero.titles[0].title}</span> <em data-phrase-accent>{t.hero.titles[0].titleEm}</em>
+    </h1>
+    <script is:inline>
+      (() => {
+        const title = document.querySelector('.hero-title');
+        if (!title) return;
+        try {
+          const phrases = JSON.parse(title.dataset.phrases);
+          const deckKey = 'rl-hero-deck';
+          const lastKey = 'rl-hero-last';
+          let deck = JSON.parse(sessionStorage.getItem(deckKey));
+          if (!Array.isArray(deck) || !deck.length) {
+            deck = phrases.map((_, i) => i);
+            for (let i = deck.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            const last = Number(sessionStorage.getItem(lastKey));
+            if (deck[0] === last && deck.length > 1) [deck[0], deck[1]] = [deck[1], deck[0]];
+          }
+          const index = deck.shift();
+          sessionStorage.setItem(deckKey, JSON.stringify(deck));
+          sessionStorage.setItem(lastKey, String(index));
+          title.querySelector('[data-phrase-main]').textContent = phrases[index].title;
+          title.querySelector('[data-phrase-accent]').textContent = phrases[index].titleEm;
+        } catch {}
+      })();
+    </script>
     <p class="hero-lead">{t.hero.lead}</p>
 
     <div class="hero-actions">
