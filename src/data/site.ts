@@ -24,16 +24,31 @@ export const site = {
   education: {
     school: 'Complejo Educativo Soldado Oscar Antonio Ortiz Reyes',
     program: {
-      es: 'Bachillerato · jornada doble de estudio',
-      en: 'High school · double study schedule',
+      es: 'Bachillerato',
+      en: 'High school',
     } satisfies Bilingual,
     period: {
       es: 'En curso · graduación 2027',
       en: 'In progress · class of 2027',
     } satisfies Bilingual,
     note: {
-      es: 'Además del bachillerato, curso ¡Supérate! Hilasal, un programa de becas con inglés, informática y valores. Por eso ando en jornada doble.',
-      en: 'On top of high school, I take ¡Supérate! Hilasal, a scholarship program with English, computing, and values. That’s why I’m on a double schedule.',
+      es: 'Bachillerato general. Me gradúo en 2027.',
+      en: 'General high school. I graduate in 2027.',
+    } satisfies Bilingual,
+  },
+  extraEducation: {
+    school: '¡Supérate! Hilasal',
+    program: {
+      es: 'Formación complementaria',
+      en: 'Additional training',
+    } satisfies Bilingual,
+    period: {
+      es: 'En curso',
+      en: 'In progress',
+    } satisfies Bilingual,
+    note: {
+      es: 'Programa de becas: inglés, informática y valores. Lo curso además del bachillerato, así que ando en jornada doble de estudio.',
+      en: 'Scholarship program: English, computing, and values. I take it alongside high school, so I’m on a double study schedule.',
     } satisfies Bilingual,
   },
   languages: [
