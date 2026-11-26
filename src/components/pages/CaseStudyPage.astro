@@ -46,6 +46,13 @@ const next = caseStudies[(index + 1) % caseStudies.length];
           </a>
         )
       }
+      {
+        project.secondaryDemo && (
+          <a class="btn btn-ghost" href={project.secondaryDemo.href} target="_blank" rel="noopener">
+            {project.secondaryDemo.label[lang]} <span class="arrow">↗</span>
+          </a>
+        )
+      }
       {project.repoPrivate && <span class="tag" style="align-self: center">{t.case.privateNote}</span>}
     </div>
 

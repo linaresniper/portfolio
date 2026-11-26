@@ -28,6 +28,7 @@ export interface Project {
   stack: string[];
   status: Bilingual;
   demo?: string;
+  secondaryDemo?: { label: Bilingual; href: string };
   repo?: string;
   repoPrivate?: boolean;
   cover: ImageMetadata;
@@ -161,6 +162,10 @@ export const projects: Project[] = [
     stack: ['React', 'React Native', 'Supabase', 'WebXR', 'Three.js'],
     status: { es: 'Landing publicada · app y VR', en: 'Landing live · app and VR' },
     demo: 'https://asentli-web.vercel.app',
+    secondaryDemo: {
+      label: { es: 'Prototipo VR', en: 'VR prototype' },
+      href: 'https://asentli-vr.vercel.app',
+    },
     repo: 'https://github.com/linaresniper/Asentli_web',
     cover: asentliCover,
     coverAlt: {
