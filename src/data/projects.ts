@@ -427,20 +427,20 @@ export const projects: Project[] = [
     order: 7,
     role: { es: 'Proyecto personal', en: 'Personal project' },
     tagline: {
-      es: 'Dictado con voces locales, sin mandar tu voz a la nube.',
-      en: 'Dictation with local voices, without sending your voice to the cloud.',
+      es: 'Lee un texto en voz alta, trozo a trozo, con voces que corren en tu computadora.',
+      en: 'Reads text aloud, chunk by chunk, with voices that run on your computer.',
     },
     summary: {
-      es: 'Herramienta de dictado con Piper: voces neuronales gratuitas que corren en tu computadora.',
-      en: 'Dictation tool with Piper: free neural voices that run on your computer.',
+      es: 'Lector con interfaz de escritorio: elige entre edge-tts, Piper local o voz robótica y escucha el texto por fragmentos para copiarlo a mano.',
+      en: 'Desktop reader: choose between edge-tts, local Piper, or a robotic voice, and listen to text in chunks to copy it by hand.',
     },
-    stack: ['Python', 'Piper', 'TTS'],
+    stack: ['Python', 'Piper', 'edge-tts', 'Tkinter'],
     status: { es: 'Funcional', en: 'Working' },
     repo: 'https://github.com/linaresniper/dictado',
     cover: dictadoCover,
     coverAlt: {
-      es: 'Terminal de dictado mostrando la voz local y el texto guardado.',
-      en: 'dictado terminal showing the local voice and saved text.',
+      es: 'Ventana de dictado con la voz Piper seleccionada y el texto en lectura.',
+      en: 'dictado window with the Piper voice selected and text being read.',
     },
   },
   {
