@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyPage from '../../components/pages/CaseStudyPage.astro';
+import { ui } from '../../i18n/ui';
+import { getProject } from '../../data/projects';
+
+const lang = 'es' as const;
+const t = ui[lang];
+const project = getProject('toeicito')!;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${project.title} — Rodrigo Linares`}
+  description={project.tagline[lang]}
+  pathname={`/proyectos/${project.slug}`}
+  type="article"
+>
+  <CaseStudyPage project={project} lang={lang} />
+</BaseLayout>

@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../../i18n/ui';
+import { ui } from '../../i18n/ui';
+import { workPath, casePath } from '../../i18n/utils';
+import { projects, type Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = ui[lang];
+
+const caseStudies = projects.filter((p) => p.sections?.length);
+const index = caseStudies.findIndex((p) => p.slug === project.slug);
+const next = caseStudies[(index + 1) % caseStudies.length];
+---
+
+<article>
+  <header class="wrap case-head">
+    <a class="back-link" href={workPath(lang)}>← {t.case.back}</a>
+
+    <div class="case-kicker">
+      <span class="tag tag-accent">{project.role[lang]}</span>
+      <span class="tag">{project.year}</span>
+      <span class="tag">{project.status[lang]}</span>
+    </div>
+
+    <h1 class="case-title">{project.title}</h1>
+    <p class="case-tagline">{project.tagline[lang]}</p>
+
+    <div class="case-actions">
+      {
+        project.demo && (
+          <a class="btn" href={project.demo} target="_blank" rel="noopener">
+            {t.case.demo} <span class="arrow">↗</span>
+          </a>
+        )
+      }
+      {
+        project.repo && (
+          <a class="btn btn-ghost" href={project.repo} target="_blank" rel="noopener">
+            {t.case.repo} <span class="arrow">↗</span>
+          </a>
+        )
+      }
+      {project.repoPrivate && <span class="tag" style="align-self: center">{t.case.privateNote}</span>}
+    </div>
+
+    <div class="case-cover">
+      <Image
+        src={project.cover}
+        alt={project.coverAlt[lang]}
+        widths={[720, 1100, 1600]}
+        sizes="(max-width: 1240px) 100vw, 1200px"
+        loading="eager"
+        format="webp"
+      />
+    </div>
+  </header>
+
+  <div class="wrap">
+    {
+      project.facts && (
+        <dl class="facts">
+          {project.facts.map((fact) => (
+            <div class="fact">
+              <dt>{fact.label[lang]}</dt>
+              <dd>{fact.value[lang]}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+
+    <div class="prose">
+      {
+        project.sections?.map((section) => (
+          <section>
+            <h2>{section.title[lang]}</h2>
+            {section.body.map((paragraph) => (
+              <p>{paragraph[lang]}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+
+    {
+      project.gallery && project.gallery.length > 0 && (
+        <div class="gallery">
+          {project.gallery.map((shot) => (
+            <figure>
+              <Image
+                src={shot.src}
+                alt={shot.alt[lang]}
+                widths={[560, 900]}
+                sizes="(max-width: 760px) 100vw, 600px"
+                loading="lazy"
+                format="webp"
+              />
+              <figcaption>{shot.alt[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      next && (
+        <a class="next-project" href={casePath(lang, next.slug)}>
+          <span>
+            <span class="label">{t.case.next}</span>
+            <span class="name" style="display: block">{next.title}</span>
+          </span>
+          <span class="row-arrow" aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectsPage from '../../../components/pages/ProjectsPage.astro';
+import { ui } from '../../../i18n/ui';
+
+const lang = 'en' as const;
+const t = ui[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.meta.work.title}
+  description={t.meta.work.description}
+  pathname="/en/projects"
+>
+  <ProjectsPage lang={lang} />
+</BaseLayout>

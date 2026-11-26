@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { projectHref, projectLinkAttrs } from '../lib/links';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  index: number;
+  large?: boolean;
+}
+
+const { project, lang, index, large = false } = Astro.props;
+const href = projectHref(project, lang);
+const attrs = projectLinkAttrs(href);
+const num = String(index + 1).padStart(2, '0');
+---
+
+<a class:list={['work-card', { 'is-large': large }]} href={href} {...attrs} data-reveal>
+  <div class="work-media">
+    <Image
+      src={project.cover}
+      alt={project.coverAlt[lang]}
+      widths={[640, 960, 1400]}
+      sizes={large ? '(max-width: 760px) 100vw, 1200px' : '(max-width: 760px) 100vw, 600px'}
+      loading={large ? 'eager' : 'lazy'}
+      format="webp"
+    />
+  </div>
+  <div class="work-body">
+    <div>
+      <p class="work-kicker">
+        <span class="num">{num}</span>
+        <span>{project.role[lang]}</span>
+        <span aria-hidden="true">·</span>
+        <span>{project.year}</span>
+      </p>
+      <h3 class="work-title">{project.title}</h3>
+      <p class="work-tagline">{project.tagline[lang]}</p>
+    </div>
+    <div class="work-aside">
+      <span class="work-arrow" aria-hidden="true">↗</span>
+      <span class="tag-row">
+        {project.stack.slice(0, 2).map((s) => <span class="tag">{s}</span>)}
+      </span>
+    </div>
+  </div>
+</a>

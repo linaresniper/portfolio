@@ -1,0 +1,89 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { ui } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+import ProjectRow from '../ProjectRow.astro';
+import Contact from '../Contact.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const filters = [
+  { key: 'all', label: t.work.filterAll },
+  { key: 'producto', label: t.work.filterProduct },
+  { key: 'ia', label: t.work.filterAI },
+  { key: 'herramientas', label: t.work.filterTools },
+  { key: 'fundamentos', label: t.work.filterBasics },
+] as const;
+
+const countFor = (key: string) =>
+  key === 'all' ? projects.length : projects.filter((p) => p.category === key).length;
+---
+
+<section class="wrap page-head">
+  <p class="eyebrow"><span class="dot"></span>{t.work.eyebrow}</p>
+  <h1 class="page-title">
+    {t.work.title} <em>{t.work.titleEm}</em>
+    <br />{t.work.titleAfter}
+  </h1>
+  <p class="lead">{t.work.lead}</p>
+</section>
+
+<section class="wrap" style="padding-bottom: clamp(64px, 9vw, 110px)">
+  <div class="filters" role="group" aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}>
+    {
+      filters.map((filter, i) => (
+        <button
+          type="button"
+          class="filter"
+          data-filter={filter.key}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {filter.label}
+          <span class="filter-count">{countFor(filter.key)}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="rows">
+    {projects.map((project, i) => <ProjectRow project={project} lang={lang} index={i} />)}
+  </div>
+
+  <p class="mono" style="margin-top: 22px; color: var(--muted-2)">
+    {projects.length} {t.work.count} · 2024–2026
+  </p>
+</section>
+
+<Contact
+  lang={lang}
+  title={lang === 'es' ? '¿Tenés un proyecto' : 'Do you have a project'}
+  titleEm={lang === 'es' ? 'en mente?' : 'in mind?'}
+  lead={
+    lang === 'es'
+      ? 'Escribime y vemos si encaja. Respondo normalmente el mismo día.'
+      : 'Write to me and we’ll see if it fits. I usually reply the same day.'
+  }
+/>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter'));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('.project-row'));
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter ?? 'all';
+      for (const other of buttons) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      for (const row of rows) {
+        const match = filter === 'all' || row.dataset.category === filter;
+        row.hidden = !match;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,52 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { homePath, workPath, aboutPath, cvPath, switchLangPath, isActive } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const pathname = Astro.url.pathname;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
+const links = [
+  { href: workPath(lang), label: t.nav.work },
+  { href: aboutPath(lang), label: t.nav.about },
+  { href: cvPath(lang), label: t.nav.cv },
+];
+---
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href={homePath(lang)} aria-label={`Rodrigo Linares — ${t.nav.home}`}>
+      <span class="brand-mark" aria-hidden="true">RL</span>
+      <span class="brand-text">Rodrigo Linares</span>
+    </a>
+
+    <nav class="nav-links" aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}>
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isActive(pathname, link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-contact" href={`mailto:${site.email}`}>{t.nav.contact}</a>
+      <a
+        class="lang-switch"
+        href={switchLangPath(pathname)}
+        hreflang={other}
+        lang={other}
+        aria-label={other === 'en' ? 'View in English' : 'Ver en español'}
+      >
+        {other.toUpperCase()}
+      </a>
+    </div>
+  </div>
+</header>

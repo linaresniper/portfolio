@@ -1,0 +1,123 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { ui } from '../../i18n/ui';
+import { site, skillGroups, experience } from '../../data/site';
+import '../../styles/cv.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const pdf = `/rodrigo-linares-cv-${lang}.pdf`;
+const phoneHref = `tel:+503${site.phone.replace(/\s/g, '')}`;
+---
+
+<div class="wrap cv-shell">
+  <div class="cv-toolbar no-print">
+    <a class="back-link" href={lang === 'es' ? '/' : '/en/'}>← {t.cv.back}</a>
+    <div class="cv-toolbar-actions">
+      <a class="btn btn-ghost" href={pdf} download>{t.cv.download} ↓</a>
+      <button class="btn" type="button" id="print-cv">{t.cv.print}</button>
+    </div>
+  </div>
+
+  <div class="cv-doc">
+    <header class="cv-head">
+      <div>
+        <h1 class="cv-name">Rodrigo Linares</h1>
+        <p class="cv-role">{t.cv.role}</p>
+      </div>
+      <div class="cv-contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={phoneHref}>{site.phone}</a>
+        <span>{site.location[lang]}</span>
+        <a href={site.github} target="_blank" rel="noopener">github.com/linaresniper</a>
+        <a href={site.linkedin} target="_blank" rel="noopener">linkedin.com/in/rodrigo-linares</a>
+      </div>
+    </header>
+
+    <div class="cv-body">
+      <div>
+        <section class="cv-section">
+          <h2>{t.cv.profileTitle}</h2>
+          <p>{t.cv.profile}</p>
+        </section>
+
+        <section class="cv-section">
+          <h2>{t.cv.experienceTitle}</h2>
+          {
+            experience.map((item) => (
+              <div class="cv-entry">
+                <span class="when">{item.period}</span>
+                <div>
+                  <h3>{item.role[lang]}</h3>
+                  <p class="where">{item.org}</p>
+                  <p class="what">{item.desc[lang]}</p>
+                </div>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h2>{t.cv.educationTitle}</h2>
+          <div class="cv-entry">
+            <span class="when">{site.education.period[lang]}</span>
+            <div>
+              <h3>{site.education.school}</h3>
+              <p class="where">{site.education.program[lang]}</p>
+              <p class="what">{site.education.note[lang]}</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="cv-section">
+          <h2>{t.cv.skillsTitle}</h2>
+          {
+            skillGroups.map((group) => (
+              <div class="cv-skill">
+                <strong>{group.title[lang]}</strong>
+                <span>{group.items.join(' · ')}</span>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h2>{t.cv.languagesTitle}</h2>
+          {
+            site.languages.map((language) => (
+              <div class="cv-lang">
+                <span>{language.name[lang]}</span>
+                <span>{typeof language.level === 'string' ? language.level : language.level[lang]}</span>
+              </div>
+            ))
+          }
+        </section>
+
+        <section class="cv-section">
+          <h2>{t.cv.availabilityTitle}</h2>
+          <p>{t.cv.availability}</p>
+        </section>
+      </aside>
+    </div>
+
+    <p class="cv-footnote">
+      {lang === 'es' ? 'Actualizado en noviembre de 2026' : 'Updated November 2026'} ·
+      rodrigo-linares.vercel.app
+    </p>
+  </div>
+
+  <p class="no-print" style="margin-top: 22px; color: var(--muted); font-size: 13px; max-width: 60ch; text-align: center">
+    {t.cv.note}
+  </p>
+</div>
+
+<script>
+  const button = document.getElementById('print-cv');
+  button?.addEventListener('click', () => window.print());
+</script>

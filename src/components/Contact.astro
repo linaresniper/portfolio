@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  titleEm?: string;
+  lead: string;
+}
+
+const { lang, title, titleEm, lead } = Astro.props;
+---
+
+<section class="contact" data-reveal>
+  <div class="wrap">
+    <h2 class="contact-title">
+      {title}{titleEm && <> <em>{titleEm}</em></>}
+    </h2>
+    <p class="lead" style="margin-top: 26px">{lead}</p>
+
+    <a class="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
+
+    <div class="contact-links">
+      <a href={site.github} target="_blank" rel="noopener">GitHub ↗</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <span>{site.location[lang]}</span>
+    </div>
+  </div>
+</section>

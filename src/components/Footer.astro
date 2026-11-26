@@ -1,0 +1,28 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+import { homePath, workPath, aboutPath, cvPath } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {year} Rodrigo Linares · {t.footer.rights}</p>
+    <nav class="footer-links" aria-label={lang === 'es' ? 'Enlaces del pie' : 'Footer links'}>
+      <a href={homePath(lang)}>{t.nav.home}</a>
+      <a href={workPath(lang)}>{t.nav.work}</a>
+      <a href={aboutPath(lang)}>{t.nav.about}</a>
+      <a href={cvPath(lang)}>{t.nav.cv}</a>
+      <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+      <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <a href="#top">{t.footer.top} ↑</a>
+  </div>
+</footer>

@@ -1,0 +1,228 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../../i18n/ui';
+import { ui } from '../../i18n/ui';
+import { workPath, aboutPath, cvPath } from '../../i18n/utils';
+import { site, skillGroups, experience } from '../../data/site';
+import { featuredProjects, archiveProjects } from '../../data/projects';
+import WorkCard from '../WorkCard.astro';
+import ProjectRow from '../ProjectRow.astro';
+import Marquee from '../Marquee.astro';
+import Contact from '../Contact.astro';
+import photo from '../../assets/rodrigo.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.fullName,
+  alternateName: site.name,
+  jobTitle: site.role[lang],
+  email: `mailto:${site.email}`,
+  url: 'https://rodrigo-linares.vercel.app',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Lourdes',
+    addressRegion: 'La Libertad',
+    addressCountry: 'SV',
+  },
+  sameAs: [site.github, site.linkedin],
+  knowsLanguage: ['es', 'en'],
+  alumniOf: {
+    '@type': 'EducationalOrganization',
+    name: '¡Supérate! Hilasal',
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<section class="wrap hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span>{t.hero.eyebrow}</p>
+    <h1 class="hero-title">{t.hero.title} <em>{t.hero.titleEm}</em></h1>
+    <p class="hero-lead">{t.hero.lead}</p>
+
+    <div class="hero-actions">
+      <a class="btn" href={workPath(lang)}>{t.hero.ctaWork} <span class="arrow">↗</span></a>
+      <a class="btn btn-ghost" href={aboutPath(lang)}>{t.hero.ctaAbout}</a>
+    </div>
+
+    <div class="hero-meta">
+      <span class="status"><i></i>{t.hero.status}</span>
+      <span>{t.hero.location}</span>
+      <span>{lang === 'es' ? 'El Salvador' : 'El Salvador'}</span>
+    </div>
+  </div>
+
+  <figure class="hero-portrait">
+    <Image
+      src={photo}
+      alt={
+        lang === 'es'
+          ? 'Retrato de Rodrigo Linares con camisa clara.'
+          : 'Portrait of Rodrigo Linares in a light shirt.'
+      }
+      widths={[360, 540, 760]}
+      sizes="(max-width: 760px) 280px, 34vw"
+      loading="eager"
+      format="webp"
+    />
+    <figcaption class="portrait-caption">
+      <span>{t.hero.portraitName}</span>
+      <span>{t.hero.portraitMeta}</span>
+    </figcaption>
+  </figure>
+</section>
+
+<Marquee lang={lang} />
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <div>
+        <p class="eyebrow"><span class="dot"></span>{t.home.workEyebrow}</p>
+        <h2 class="section-title" style="margin-top: 16px">
+          {t.home.workTitle} <em>{t.home.workTitleEm}</em>
+        </h2>
+        <p class="lead">{t.home.workLead}</p>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      {
+        featuredProjects.map((project, i) => (
+          <WorkCard project={project} lang={lang} index={i} large={i === 0} />
+        ))
+      }
+    </div>
+
+    <div style="margin-top: clamp(32px, 4vw, 48px)">
+      <a class="btn btn-ghost" href={workPath(lang)}>
+        {t.home.allProjects} <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <div>
+        <p class="eyebrow"><span class="dot"></span>{t.home.archiveEyebrow}</p>
+        <h2 class="section-title" style="margin-top: 16px">
+          {t.home.archiveTitle} <em>{t.home.archiveTitleEm}</em>
+        </h2>
+        <p class="lead">{t.home.archiveLead}</p>
+      </div>
+    </div>
+
+    <div class="rows">
+      {
+        archiveProjects.map((project, i) => (
+          <ProjectRow project={project} lang={lang} index={i + featuredProjects.length} />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <div>
+        <p class="eyebrow"><span class="dot"></span>{t.home.stackEyebrow}</p>
+        <h2 class="section-title" style="margin-top: 16px">
+          {t.home.stackTitle} <em>{t.home.stackTitleEm}</em>
+        </h2>
+        <p class="lead">{t.home.stackLead}</p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      {
+        skillGroups.map((group) => (
+          <div class="stack-col" data-reveal>
+            <h3>{group.title[lang]}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cv">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <div>
+        <p class="eyebrow"><span class="dot"></span>{t.home.cvEyebrow}</p>
+        <h2 class="section-title" style="margin-top: 16px">
+          {t.home.cvTitle} <em>{t.home.cvTitleEm}</em>
+        </h2>
+        <p class="lead">{t.home.cvLead}</p>
+      </div>
+    </div>
+
+    <div class="cv-grid">
+      <div data-reveal>
+        <div class="cv-block">
+          <h3>{t.cv.experienceTitle}</h3>
+          {
+            experience.map((item) => (
+              <div class="cv-item">
+                <span class="period">{item.period}</span>
+                <div>
+                  <h4>{item.role[lang]}</h4>
+                  <p class="org">{item.org}</p>
+                  <p>{item.desc[lang]}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="cv-side" data-reveal>
+        <h3>{t.cv.educationTitle}</h3>
+        <div class="cv-item" style="margin-top: 12px">
+          <span class="period">{site.education.period[lang]}</span>
+          <div>
+            <h4>{site.education.school}</h4>
+            <p>{site.education.program[lang]}</p>
+          </div>
+        </div>
+
+        <div class="cv-block" style="margin-top: 26px">
+          <h3>{t.cv.languagesTitle}</h3>
+          {
+            site.languages.map((language) => (
+              <div class="lang-row">
+                <span>{language.name[lang]}</span>
+                <span>{typeof language.level === 'string' ? language.level : language.level[lang]}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <a class="btn btn-ghost" href={cvPath(lang)}>{t.nav.cv} <span class="arrow">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<Contact lang={lang} title={t.home.contactTitle} titleEm={t.home.contactTitleEm} lead={t.home.contactLead} />

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+import { homePath, workPath } from '../i18n/utils';
+
+const lang = 'es' as const;
+const t = ui[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title="404 — Rodrigo Linares"
+  description="La página que buscás no existe."
+  pathname="/404"
+  noindex
+>
+  <section class="wrap page-head" style="padding-block: clamp(80px, 14vw, 160px)">
+    <p class="eyebrow"><span class="dot"></span>404</p>
+    <h1 class="page-title">Esta página <em>no existe.</em></h1>
+    <p class="lead">
+      Puede que el enlace esté mal escrito o que el proyecto haya cambiado de lugar.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href={homePath(lang)}>Ir al inicio <span class="arrow">↗</span></a>
+      <a class="btn btn-ghost" href={workPath(lang)}>Ver proyectos</a>
+    </div>
+  </section>
+</BaseLayout>

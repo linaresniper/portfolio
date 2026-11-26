@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+import { projectHref, projectLinkAttrs } from '../lib/links';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  index: number;
+}
+
+const { project, lang, index } = Astro.props;
+const href = projectHref(project, lang);
+const attrs = projectLinkAttrs(href);
+const num = String(index + 1).padStart(2, '0');
+---
+
+<a class="project-row" href={href} {...attrs} data-category={project.category} data-reveal>
+  <span class="row-index">{num}</span>
+  <span class="row-thumb">
+    <Image
+      src={project.cover}
+      alt=""
+      widths={[280, 420]}
+      sizes="132px"
+      loading="lazy"
+      format="webp"
+    />
+  </span>
+  <span class="row-main">
+    <span class="row-title">{project.title}</span>
+    <span class="row-tagline">{project.tagline[lang]}</span>
+  </span>
+  <span class="row-meta">
+    <span class="tag">{project.stack[0]}</span>
+    <span class="row-year">{project.year}</span>
+  </span>
+  <span class="row-arrow" aria-hidden="true">↗</span>
+</a>
