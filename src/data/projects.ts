@@ -149,7 +149,7 @@ export const projects: Project[] = [
     year: '2026',
     category: 'producto',
     featured: true,
-    order: 2,
+    order: 3,
     role: { es: 'Creador y líder del grupo de desarrollo', en: 'Creator and development lead' },
     tagline: {
       es: 'La app que aparta el dinero de la comida antes de que se lo coma el resto del mes.',
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     year: '2026',
     category: 'producto',
     featured: true,
-    order: 3,
+    order: 2,
     role: { es: 'Investigación, estrategia y desarrollo web', en: 'Research, strategy and web development' },
     tagline: {
       es: 'Una red de inclusión laboral que empieza por el puesto, no por el currículum.',
