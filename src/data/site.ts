@@ -24,16 +24,16 @@ export const site = {
   education: {
     school: '¡Supérate! Hilasal',
     program: {
-      es: 'Bachillerato con formación en inglés, informática y valores',
-      en: 'High school with training in English, computing and values',
+      es: 'Bachillerato con inglés, informática y valores',
+      en: 'High school with English, computing and values',
     } satisfies Bilingual,
     period: {
       es: 'En curso · graduación 2027',
       en: 'In progress · class of 2027',
     } satisfies Bilingual,
     note: {
-      es: 'Programa de becas para jóvenes de El Salvador. Formación intensiva en inglés, informática y valores.',
-      en: 'Scholarship program for young people in El Salvador. Intensive training in English, computing and values.',
+      es: 'Programa de becas para jóvenes de El Salvador. Enseñan inglés, informática y valores.',
+      en: 'Scholarship program for young people in El Salvador. Intensive English, computing, and values training.',
     } satisfies Bilingual,
   },
   languages: [
@@ -67,8 +67,8 @@ export const experience = [
     org: 'Asentli',
     period: '2026',
     desc: {
-      es: 'Fintech de finanzas familiares. Lideré el desarrollo, construí la landing bilingüe, la identidad visual y el prototipo WebXR de compra semanal.',
-      en: 'Family finance fintech. Led development, built the bilingual landing page, visual identity, and the WebXR weekly-shopping prototype.',
+      es: 'Fintech de finanzas familiares. Lideré el desarrollo e hice la landing bilingüe, la identidad visual y el prototipo WebXR de la compra semanal.',
+      en: 'Family finance fintech. Led development and built the bilingual landing page, visual identity, and the WebXR weekly-shopping prototype.',
     } satisfies Bilingual,
   },
   {
@@ -76,7 +76,7 @@ export const experience = [
     org: 'Toeicito',
     period: '2026',
     desc: {
-      es: 'Web gratuita para preparar el TOEIC. Producto, diseño, frontend en React, Supabase, tutor con IA y despliegue.',
+      es: 'Web gratis para preparar el TOEIC. Producto, diseño, frontend en React, Supabase, tutor con IA y despliegue.',
       en: 'Free TOEIC prep site. Product, design, React frontend, Supabase, AI tutor, and deployment.',
     } satisfies Bilingual,
   },
@@ -104,29 +104,29 @@ export const principles = [
   {
     title: { es: 'Primero que funcione', en: 'Make it work first' } satisfies Bilingual,
     body: {
-      es: 'Un producto bonito que no resuelve nada es una maqueta. Empiezo por el flujo real y después pulo.',
-      en: 'A pretty product that solves nothing is a mockup. I start with the real flow and polish after.',
+      es: 'Si no resuelve nada, es una maqueta. Veo el flujo real primero y le pulo después.',
+      en: 'If it doesn’t solve anything, it’s a mockup. I look at the real flow first and polish later.',
     } satisfies Bilingual,
   },
   {
-    title: { es: 'La accesibilidad no es un extra', en: 'Accessibility isn’t an extra' } satisfies Bilingual,
+    title: { es: 'Que se pueda usar de verdad', en: 'Make it usable for real' } satisfies Bilingual,
     body: {
-      es: 'Teclado, lector de pantalla, contraste y 320 px de ancho. Si no funciona ahí, no funciona.',
-      en: 'Keyboard, screen reader, contrast, and 320 px wide. If it doesn’t work there, it doesn’t work.',
+      es: 'Teclado, lector de pantalla, contraste y 320 px de ancho. Si falla ahí, no sirve.',
+      en: 'Keyboard, screen reader, contrast, and 320 px wide. If it breaks there, it isn’t done.',
     } satisfies Bilingual,
   },
   {
     title: { es: 'Los datos se citan', en: 'Cite your data' } satisfies Bilingual,
     body: {
-      es: 'En AbleUp cada cifra tiene fuente y cada supuesto está marcado. Prefiero decir «no lo sé» a inventar.',
-      en: 'In AbleUp every figure has a source and every assumption is marked. I’d rather say “I don’t know” than invent.',
+      es: 'En AbleUp cada cifra tiene su fuente y los supuestos van marcados. Prefiero decir «no lo sé» antes que inventar.',
+      en: 'In AbleUp every figure has a source and the assumptions are marked. I’d rather say “I don’t know” than invent.',
     } satisfies Bilingual,
   },
   {
     title: { es: 'La IA es una herramienta', en: 'AI is a tool' } satisfies Bilingual,
     body: {
-      es: 'La uso para escribir más rápido, pero las decisiones, el diseño y las pruebas son míos.',
-      en: 'I use it to write faster, but the decisions, the design, and the testing are mine.',
+      es: 'La uso para ir más rápido. Las decisiones, el diseño y las pruebas las hago yo.',
+      en: 'I use it to go faster. The decisions, the design, and the testing are mine.',
     } satisfies Bilingual,
   },
 ];

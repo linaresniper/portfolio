@@ -1,13 +1,18 @@
 import { chromium } from 'playwright';
+import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const outDir = new URL('../src/assets/projects/', import.meta.url);
+const font = async (file) =>
+  (await readFile(new URL(`../node_modules/@fontsource/poppins/files/${file}`, import.meta.url))).toString('base64');
+const poppins400 = await font('poppins-latin-400-normal.woff2');
+const poppins700 = await font('poppins-latin-700-normal.woff2');
 
 const covers = [
   {
     name: 'murph',
     label: 'murph',
-    accent: '#d9683f',
+    accent: '#5b9cff',
     lines: [
       ['cmd', '$ uv run murph'],
       ['dim', 'murph 0.4.0 · cerebro listo'],
@@ -30,7 +35,7 @@ const covers = [
   {
     name: 'tele',
     label: 'tele',
-    accent: '#e6bd7a',
+    accent: '#3ddcc0',
     lines: [
       ['cmd', '$ python tele.py estado'],
       ['key', 'dispositivo ', 'Smart_TV · Android 4.4.2'],
@@ -51,7 +56,7 @@ const covers = [
   {
     name: 'dictado',
     label: 'dictado',
-    accent: '#8fb8a0',
+    accent: '#a970ff',
     lines: [
       ['cmd', '$ python dictado.py'],
       ['key', 'voz     ', 'Piper · es_MX-claude-high'],
@@ -60,9 +65,8 @@ const covers = [
       ['gap', ''],
       ['dim', 'ventana abierta · Ctrl+C para salir'],
       ['gap', ''],
-      ['cmd', '> "La accesibilidad no es una función extra:'],
-      ['out', '   es la forma en que el producto existe'],
-      ['out', '   para todas las personas."'],
+      ['cmd', '> "Si no se puede usar con un celular'],
+      ['out', '   barato y con el teclado, no sirve."'],
       ['gap', ''],
       ['ok', '[voz] fragmento 3/3 · listo para copiar'],
     ],
@@ -84,37 +88,39 @@ function html(c) {
     })
     .join('');
   return `<!doctype html><html><head><meta charset="utf-8"><style>
+    @font-face{font-family:"Poppins";src:url(data:font/woff2;base64,${poppins400}) format("woff2");font-weight:400;font-display:block}
+    @font-face{font-family:"Poppins";src:url(data:font/woff2;base64,${poppins700}) format("woff2");font-weight:700;font-display:block}
     *{box-sizing:border-box;margin:0;padding:0}
-    html,body{width:1600px;height:1000px;background:#0a0a0b;overflow:hidden}
+    html,body{width:1600px;height:1000px;background:#08070d;overflow:hidden}
     body{
-      font-family:"JetBrains Mono","DejaVu Sans Mono",monospace;
-      color:#f2ece1;
+      font-family:"Poppins","DejaVu Sans",system-ui,sans-serif;
+      color:#ffffff;
       background:
         radial-gradient(900px 500px at 85% 10%, ${c.accent}18, transparent 70%),
-        radial-gradient(700px 400px at 10% 90%, #f2ece10a, transparent 70%),
-        #0a0a0b;
+        radial-gradient(700px 400px at 10% 90%, rgba(255,255,255,.03), transparent 70%),
+        #08070d;
       padding:56px;
       display:flex;flex-direction:column;
       position:relative;
     }
     .grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-    .top{display:flex;align-items:center;gap:14px;border-bottom:1px solid #f2ece11f;padding-bottom:22px;margin-bottom:38px}
+    .top{display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:22px;margin-bottom:38px}
     .dots{display:flex;gap:8px}
-    .dots i{width:11px;height:11px;border-radius:50%;background:#f2ece12e;display:block}
+    .dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.2);display:block}
     .dots i:first-child{background:${c.accent}}
-    .title{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#938c80}
-    .label{margin-left:auto;font-family:"Instrument Serif",Georgia,serif;font-size:44px;color:#f2ece1;letter-spacing:-.01em}
+    .title{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#a09db9}
+    .label{margin-left:auto;font-family:"Poppins","DejaVu Sans",system-ui,sans-serif;font-size:44px;color:#ffffff;letter-spacing:-.01em}
     .term{font-size:25px;line-height:1.62;letter-spacing:-.01em;flex:1}
     .line{white-space:pre}
     .gap{height:18px}
-    .cmd{color:#f2ece1}
+    .cmd{color:#ffffff}
     .cmd::first-letter{color:${c.accent}}
-    .dim{color:#7f786d}
+    .dim{color:#726d8e}
     .key{display:inline-block;min-width:190px;color:${c.accent}}
-    .out{color:#d8d0c2}
+    .out{color:#d9d7e8}
     .ok{color:${c.accent}}
-    .foot{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #f2ece11f;padding-top:22px;color:#7f786d;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-    .foot b{color:#f2ece1;font-weight:400}
+    .foot{display:flex;justify-content:space-between;align-items:end;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;color:#726d8e;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+    .foot b{color:#ffffff;font-weight:400}
   </style></head><body>
     <div class="grain"></div>
     <div class="top"><div class="dots"><i></i><i></i><i></i></div><span class="title">terminal</span><span class="label">${c.label}</span></div>
