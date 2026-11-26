@@ -45,19 +45,19 @@ export const site = {
 export const skillGroups = [
   {
     title: { es: 'Frontend', en: 'Frontend' } satisfies Bilingual,
-    items: ['React', 'JavaScript', 'HTML', 'CSS', 'Tailwind', 'Vite', 'Astro'],
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Astro'],
   },
   {
     title: { es: 'Datos y backend', en: 'Data & backend' } satisfies Bilingual,
-    items: ['Supabase', 'PostgreSQL', 'SQL', 'Clerk', 'Edge Functions'],
+    items: ['Python', 'Supabase', 'PostgreSQL', 'SQL'],
   },
   {
     title: { es: 'IA y 3D', en: 'AI & 3D' } satisfies Bilingual,
-    items: ['Groq', 'Gemini', 'Anthropic', 'MCP', 'Three.js', 'WebXR'],
+    items: ['Gemini', 'Groq', 'Three.js', 'WebXR'],
   },
   {
     title: { es: 'Herramientas', en: 'Tools' } satisfies Bilingual,
-    items: ['Git', 'GitHub', 'Vercel', 'Figma', 'Playwright', 'Lighthouse', 'axe', 'NVDA', 'ffmpeg'],
+    items: ['Git', 'GitHub', 'Vercel', 'Figma'],
   },
 ];
 
