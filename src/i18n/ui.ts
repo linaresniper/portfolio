@@ -40,7 +40,7 @@ export const ui = {
       eyebrow: 'Estudiante · Desarrollador web · El Salvador',
       title: 'Hago páginas y apps para',
       titleEm: 'problemas que conozco.',
-      lead: 'Estudio bachillerato en ¡Supérate! Hilasal. Hago páginas y apps enteras: lo que se ve, lo que pasa atrás y la IA cuando hace falta. Las pruebo en un celular barato, porque es lo que usan mis compañeros.',
+      lead: 'Estudio bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes y además voy a ¡Supérate! Hilasal, así que ando en jornada doble. Hago páginas y apps enteras: lo que se ve, lo que pasa atrás y la IA cuando hace falta. Las pruebo en un celular barato, porque es lo que usan mis compañeros.',
       ctaWork: 'Ver proyectos',
       ctaAbout: 'Sobre mí',
       status: 'Disponible para pasantías',
@@ -109,11 +109,11 @@ export const ui = {
       lead: 'Estudiante y desarrollador. Siempre ando preguntando para qué sirve algo, hasta que la respuesta es concreta.',
       photoCaption: 'Rodrigo Linares · Lourdes, La Libertad',
       story: [
-        'Empecé a programar en ¡Supérate! Hilasal, un programa de becas donde daban inglés e informática. Lo que me enganchó no fue la sintaxis: fue ver que una página podía resolver algo que a alguien se le complicaba.',
+        'Empecé a programar en ¡Supérate! Hilasal, el programa de becas que tomé además del bachillerato. Ahí daban inglés e informática. Lo que me enganchó no fue la sintaxis: fue ver que una página podía resolver algo que a alguien se le complicaba.',
         'Desde entonces hice <strong>Asentli</strong>, para apartar el dinero de la comida antes de que se lo coma el mes; <strong>Toeicito</strong>, una web gratis para que mis compañeros estudien el TOEIC sin comprar libros; y <strong>AbleUp</strong>, una idea para que personas con discapacidad encuentren trabajos que sí puedan hacer.',
         'Trabajo con React, Supabase y APIs de IA. Me interesa que se pueda usar de verdad: con lector de pantalla, con teclado, en un celular barato y con pocos datos.',
         'Uso IA para escribir código, no me da miedo. Pero las decisiones, el diseño y las pruebas las hago yo. Aprendo a fuerza, pregunto cuando no sé y creo que prefiero entregar algo que funcione antes que algo bonito que no sirve.',
-        'Estoy en bachillerato y me gradúo en 2027. Busco una pasantía donde aprender de un equipo. Después quiero estudiar ingeniería o ciencias de la computación y seguir haciendo proyectos desde El Salvador, para acá y para afuera.',
+        'Estoy en bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes y me gradúo en 2027. También estudio en ¡Supérate!, así que la hago doble. Busco una pasantía donde aprender de un equipo. Después quiero estudiar ingeniería o ciencias de la computación y seguir haciendo proyectos desde El Salvador, para acá y para afuera.',
       ],
       principlesTitle: 'Cómo trabajo',
       principles: [
@@ -158,13 +158,13 @@ export const ui = {
         },
         {
           year: 'Ahora',
-          title: '¡Supérate! Hilasal',
-          body: 'Bachillerato con inglés, informática y valores. Me gradúo en 2027.',
+          title: 'Bachillerato y ¡Supérate!',
+          body: 'Bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes. Además, inglés, informática y valores en ¡Supérate! Hilasal. Jornada doble, graduación en 2027.',
         },
       ],
       nowTitle: 'Ahora',
       now: [
-        { label: 'Estudiando', body: 'Bachillerato en ¡Supérate! Hilasal. Me gradúo en 2027.' },
+        { label: 'Estudiando', body: 'Bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes y ¡Supérate! Hilasal. Jornada doble, graduación en 2027.' },
         {
           label: 'Buscando',
           body: 'Una pasantía donde aprender de un equipo y ayudar en frontend, datos o IA.',
@@ -184,7 +184,7 @@ export const ui = {
       role: 'Estudiante, desarrollador web y programador',
       profileTitle: 'Perfil',
       profile:
-        'Estudiante de bachillerato en ¡Supérate! Hilasal y desarrollador web. Hago productos completos: diseño, frontend, base de datos e integración con IA. Busco una pasantía para aprender de un equipo y ayudar en frontend, datos o inteligencia artificial.',
+        'Estudiante de bachillerato en el Complejo Educativo Soldado Oscar Antonio Ortiz Reyes y desarrollador web. Además curso ¡Supérate! Hilasal, un programa de becas con inglés, informática y valores, así que ando en jornada doble. Hago productos completos: diseño, frontend, base de datos e integración con IA. Busco una pasantía para aprender de un equipo y ayudar en frontend, datos o inteligencia artificial.',
       educationTitle: 'Educación',
       experienceTitle: 'Experiencia en proyectos',
       skillsTitle: 'Habilidades',
@@ -244,7 +244,7 @@ export const ui = {
       eyebrow: 'Student · Web developer · El Salvador',
       title: 'I build apps for',
       titleEm: 'problems I know.',
-      lead: 'I’m in high school at ¡Supérate! Hilasal. I make whole pages and apps: what you see, what happens behind it, and AI when it’s needed. I test them on a cheap phone, since that’s what my classmates use.',
+      lead: 'I’m in high school at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes, and I also study at ¡Supérate! Hilasal, so it’s a double schedule. I make whole pages and apps: what you see, what happens behind it, and AI when it’s needed. I test them on a cheap phone, since that’s what my classmates use.',
       ctaWork: 'See projects',
       ctaAbout: 'About me',
       status: 'Available for internships',
@@ -313,11 +313,11 @@ export const ui = {
       lead: 'Student and developer. I keep asking what something is for until I get a straight answer.',
       photoCaption: 'Rodrigo Linares · Lourdes, La Libertad',
       story: [
-        'I started programming at ¡Supérate! Hilasal, a scholarship program where we took English and computing classes. What hooked me wasn’t the syntax: it was seeing that a web page could fix something someone struggled with.',
+        'I started programming at ¡Supérate! Hilasal, the scholarship program I take on top of high school. We had English and computing classes. What hooked me wasn’t the syntax: it was seeing that a web page could fix something someone struggled with.',
         'Since then I’ve made <strong>Asentli</strong>, to set aside food money before the rest of the month eats it; <strong>Toeicito</strong>, a free site so my classmates can study for the TOEIC without buying books; and <strong>AbleUp</strong>, an idea to help people with disabilities find jobs they can actually do.',
         'I work with React, Supabase, and AI APIs. I care that things are usable for real: screen reader, keyboard, a cheap phone, and limited data.',
         'I use AI to write code, and I’m not scared of it. But the decisions, the design, and the testing are mine. I learned by doing, I ask when I don’t know, and I’d rather ship something that works than something that only looks good.',
-        'I’m in high school and I graduate in 2027. I’m looking for an internship where I can learn from a team. After that I want to study engineering or computer science and keep building projects from El Salvador, for people here and abroad.',
+        'I’m in high school at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes and I graduate in 2027. I also study at ¡Supérate!, so I’m doing two schedules at once. I’m looking for an internship where I can learn from a team. After that I want to study engineering or computer science and keep building projects from El Salvador, for people here and abroad.',
       ],
       principlesTitle: 'How I work',
       principles: [
@@ -362,13 +362,13 @@ export const ui = {
         },
         {
           year: 'Now',
-          title: '¡Supérate! Hilasal',
-          body: 'High school with English, computing, and values. I graduate in 2027.',
+          title: 'High school + ¡Supérate!',
+          body: 'High school at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes, plus English, computing, and values at ¡Supérate! Hilasal. Two schedules, graduating in 2027.',
         },
       ],
       nowTitle: 'Now',
       now: [
-        { label: 'Studying', body: 'High school at ¡Supérate! Hilasal. I graduate in 2027.' },
+        { label: 'Studying', body: 'High school at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes and ¡Supérate! Hilasal. Two schedules, graduating in 2027.' },
         {
           label: 'Looking for',
           body: 'An internship where I can learn from a team and help with frontend, data, or AI.',
@@ -388,7 +388,7 @@ export const ui = {
       role: 'Student, web developer and programmer',
       profileTitle: 'Profile',
       profile:
-        'High school student at ¡Supérate! Hilasal and web developer. I build complete products: design, frontend, database, and AI integration. I’m looking for an internship to learn from a team and help in frontend, data, or artificial intelligence.',
+        'High school student at Complejo Educativo Soldado Oscar Antonio Ortiz Reyes and web developer. I also take ¡Supérate! Hilasal, a scholarship program with English, computing, and values, so I’m on a double schedule. I build complete products: design, frontend, database, and AI integration. I’m looking for an internship to learn from a team and help in frontend, data, or artificial intelligence.',
       educationTitle: 'Education',
       experienceTitle: 'Project experience',
       skillsTitle: 'Skills',

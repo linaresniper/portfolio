@@ -22,18 +22,18 @@ export const site = {
     en: 'Available for company internships',
   } satisfies Bilingual,
   education: {
-    school: '¡Supérate! Hilasal',
+    school: 'Complejo Educativo Soldado Oscar Antonio Ortiz Reyes',
     program: {
-      es: 'Bachillerato con inglés, informática y valores',
-      en: 'High school with English, computing and values',
+      es: 'Bachillerato · jornada doble de estudio',
+      en: 'High school · double study schedule',
     } satisfies Bilingual,
     period: {
       es: 'En curso · graduación 2027',
       en: 'In progress · class of 2027',
     } satisfies Bilingual,
     note: {
-      es: 'Programa de becas para jóvenes de El Salvador. Enseñan inglés, informática y valores.',
-      en: 'Scholarship program for young people in El Salvador. Intensive English, computing, and values training.',
+      es: 'Además del bachillerato, curso ¡Supérate! Hilasal, un programa de becas con inglés, informática y valores. Por eso ando en jornada doble.',
+      en: 'On top of high school, I take ¡Supérate! Hilasal, a scholarship program with English, computing, and values. That’s why I’m on a double schedule.',
     } satisfies Bilingual,
   },
   languages: [
