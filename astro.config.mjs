@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://rodrigo-linares.vercel.app',
+  site: 'https://rodrigolinares.vercel.app',
   integrations: [sitemap()],
   devToolbar: { enabled: false },
   build: {

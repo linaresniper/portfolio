@@ -3,7 +3,7 @@
 Portfolio bilingüe (español / inglés) de Rodrigo Linares, estudiante y desarrollador web en El Salvador.
 Construido con Astro, diseño editorial oscuro y contenido estático.
 
-**Sitio:** https://rodrigo-linares.vercel.app
+**Sitio:** https://rodrigolinares.vercel.app
 
 ## Contenido
 

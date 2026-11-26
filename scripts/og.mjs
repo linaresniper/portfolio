@@ -61,7 +61,7 @@ h1 em{font-style:italic;color:#d9683f}
       <h1>Rodrigo<br><em>Linares</em></h1>
       <p class="sub">Estudiante, desarrollador web y programador</p>
     </div>
-    <div class="foot"><span><b>El Salvador</b> · Lourdes, La Libertad</span><span>rodrigo-linares.vercel.app</span></div>
+    <div class="foot"><span><b>El Salvador</b> · Lourdes, La Libertad</span><span>rodrigolinares.vercel.app</span></div>
   </div>
   <figure class="photo">
     <img src="data:image/png;base64,${photoB64}" alt="">
