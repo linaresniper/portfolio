@@ -535,47 +535,6 @@ ol {
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
 }
 
-/* ---------- Marquee ---------- */
-
-.marquee {
-  overflow: hidden;
-  padding-block: 13px;
-  background: rgba(255, 255, 255, 0.022);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 46s linear infinite;
-}
-
-.marquee-group {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  padding-right: 30px;
-}
-
-.marquee span {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.marquee .sep {
-  color: var(--accent);
-  font-size: 9px;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Work cards ---------- */
 
 .work-grid {
@@ -1439,10 +1398,6 @@ ol {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .marquee-track {
-    animation: none;
   }
 
   *,
