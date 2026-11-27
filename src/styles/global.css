@@ -276,9 +276,6 @@ ol {
 .tag {
   display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
@@ -288,9 +285,7 @@ ol {
 }
 
 .tag-accent {
-  border-color: rgba(169, 112, 255, 0.4);
   color: var(--accent);
-  background: var(--accent-soft);
 }
 
 .tag-row {
@@ -450,6 +445,7 @@ ol {
   line-height: 0.9;
   letter-spacing: -0.03em;
   max-width: 13ch;
+  min-height: 3.7em;
 }
 
 .hero-title em {
@@ -506,19 +502,11 @@ ol {
 }
 
 .hero-portrait img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 12%;
+  height: auto;
+  object-fit: contain;
   border: 1px solid var(--line-strong);
-}
-
-.hero-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 62%, rgba(8, 7, 13, 0.42));
-  pointer-events: none;
 }
 
 .hero-portrait::before {
@@ -543,13 +531,13 @@ ol {
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
 }
 
 /* ---------- Marquee ---------- */
 
 .marquee {
-  border-block: 1px solid var(--line);
   overflow: hidden;
   padding-block: 13px;
   background: rgba(255, 255, 255, 0.022);
@@ -1081,7 +1069,6 @@ ol {
   text-transform: uppercase;
   color: var(--accent);
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
 }
 
 .stack-col ul {
@@ -1268,10 +1255,10 @@ ol {
 }
 
 .about-photo img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 12%;
+  height: auto;
+  object-fit: contain;
   border: 1px solid var(--line-strong);
 }
 
